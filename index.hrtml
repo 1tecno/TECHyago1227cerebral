@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroMemórias - Mapa Cerebral Interativo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at center, #0a0e17 0%, #000000 100%);
+            font-family: 'Exo 2', sans-serif;
+            color: #ffffff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Elementos Cósmicos */
+        .cosmic-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+            animation: nebulaFloat 30s infinite linear;
+        }
+
+        .nebula-1 {
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(106, 17, 203, 0.3), transparent 70%);
+            top: -200px;
+            left: -300px;
+            animation-duration: 40s;
+        }
+
+        .nebula-2 {
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 149, 255, 0.2), transparent 70%);
+            top: 300px;
+            right: -200px;
+            animation-duration: 35s;
+            animation-delay: -10s;
+        }
+
+        .nebula-3 {
+            width: 400px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 20, 147, 0.15), transparent 70%);
+            bottom: -100px;
+            left: 200px;
+            animation-duration: 50s;
+            animation-delay: -5s;
+        }
+
+        @keyframes nebulaFloat {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            33% { transform: translate(30px, -20px) rotate(120deg) scale(1.1); }
+            66% { transform: translate(-20px, 15px) rotate(240deg) scale(0.9); }
+            100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+                radial-gradient(2px 2px at 40px 70px, #ffffff, transparent),
+                radial-gradient(1px 1px at 90px 40px, #ffffff, transparent),
+                radial-gradient(1px 1px at 130px 80px, #ffffff, transparent),
+                radial-gradient(2px 2px at 160px 30px, #ffffff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+            animation: planetOrbit 80s infinite linear;
+        }
+
+        .planet-1 {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #ff9a00, #ff2e63);
+            top: 15%;
+            right: 10%;
+        }
+
+        .planet-2 {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 40% 40%, #6a11cb, #2575fc);
+            bottom: 20%;
+            left: 8%;
+            animation-duration: 60s;
+            animation-direction: reverse;
+        }
+
+        .moon {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #e0e0e0, #a0a0a0);
+            border-radius: 50%;
+            animation: moonOrbit 20s infinite linear;
+        }
+
+        .moon-1 {
+            top: 50%;
+            left: 20%;
+        }
+
+        .moon-2 {
+            bottom: 30%;
+            right: 25%;
+            animation-direction: reverse;
+        }
+
+        @keyframes planetOrbit {
+            0% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+        }
+
+        @keyframes moonOrbit {
+            0% { transform: rotate(0deg) translateX(50px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+        }
+
+        .comet {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #ffffff, 0 0 12px #64b5f6, 0 0 18px #64b5f6;
+            animation: cometFly 10s linear infinite;
+        }
+
+        .comet::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), transparent);
+            right: 4px;
+            top: 1px;
+            border-radius: 1px;
+        }
+
+        .comet-1 {
+            top: 20%;
+            left: -100px;
+        }
+
+        .comet-2 {
+            top: 60%;
+            left: -100px;
+            animation-delay: -4s;
+        }
+
+        .comet-3 {
+            top: 30%;
+            right: -100px;
+            animation-delay: -2s;
+        }
+
+        @keyframes cometFly {
+            0% { transform: translate(-100px, 0) rotate(15deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translate(calc(100vw + 100px), -200px) rotate(15deg); opacity: 0; }
+        }
+
+        /* Interface Principal */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .title {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            color: #64b5f6;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            text-align: center;
+            text-shadow: 
+                0 0 5px rgba(100, 181, 246, 0.5),
+                0 0 10px rgba(100, 181, 246, 0.3),
+                0 0 20px rgba(100, 181, 246, 0.2);
+            animation: title-glow 4s ease-in-out infinite alternate;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        @keyframes title-glow {
+            0% { 
+                text-shadow: 
+                    0 0 5px rgba(100, 181, 246, 0.5),
+                    0 0 10px rgba(100, 181, 246, 0.3),
+                    0 0 20px rgba(100, 181, 246, 0.2);
+            }
+            100% { 
+                text-shadow: 
+                    0 0 10px rgba(100, 181, 246, 0.8),
+                    0 0 20px rgba(100, 181, 246, 0.5),
+                    0 0 30px rgba(100, 181, 246, 0.3),
+                    0 0 40px rgba(100, 181, 246, 0.1);
+            }
+        }
+
+        /* Cérebro e Regiões - Aumentado e melhorado */
+        .brain-container {
+            position: relative;
+            width: 900px;
+            height: 650px;
+            margin: 2rem auto;
+        }
+
+        .brain-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 30px rgba(100, 181, 246, 0.4));
+        }
+
+        .brain-region {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            stroke: rgba(255, 255, 255, 0.3);
+            stroke-width: 1;
+        }
+
+        .brain-region:hover {
+            transform: scale(1.05);
+            filter: brightness(1.4) saturate(1.2);
+            stroke: rgba(255, 255, 255, 0.8);
+            stroke-width: 2;
+            z-index: 5;
+        }
+
+        .region-frontal { 
+            fill: url(#gradient-frontal);
+            animation: pulse-region 6s ease-in-out infinite;
+        }
+        
+        .region-parietal { 
+            fill: url(#gradient-parietal);
+            animation: pulse-region 6s ease-in-out infinite;
+            animation-delay: -1s;
+        }
+        
+        .region-temporal { 
+            fill: url(#gradient-temporal);
+            animation: pulse-region 6s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+        
+        .region-occipital { 
+            fill: url(#gradient-occipital);
+            animation: pulse-region 6s ease-in-out infinite;
+            animation-delay: -3s;
+        }
+        
+        .region-cerebellum { 
+            fill: url(#gradient-cerebellum);
+            animation: pulse-region 6s ease-in-out infinite;
+            animation-delay: -4s;
+        }
+        
+        .region-brainstem { 
+            fill: url(#gradient-brainstem);
+            animation: pulse-region 6s ease-in-out infinite;
+            animation-delay: -5s;
+        }
+        
+        .region-memory { 
+            fill: url(#gradient-memory);
+            animation: pulse-region 6s ease-in-out infinite;
+            animation-delay: -2.5s;
+        }
+
+        @keyframes pulse-region {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        /* Labels das Regiões - Melhorado */
+        .region-label {
+            position: absolute;
+            color: white;
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+            font-weight: 700;
+            text-shadow: 
+                0 0 5px rgba(0,0,0,1),
+                0 0 10px rgba(100, 181, 246, 0.5);
+            pointer-events: none;
+            opacity: 1;
+            background: rgba(0,0,0,0.8);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid rgba(100, 181, 246, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .label-frontal { top: 15%; left: 15%; }
+        .label-parietal { top: 10%; right: 25%; }
+        .label-temporal { top: 45%; left: 8%; }
+        .label-occipital { top: 35%; right: 8%; }
+        .label-cerebellum { bottom: 35%; right: 25%; }
+        .label-brainstem { bottom: 15%; left: 45%; }
+        .label-memory { top: 40%; left: 35%; }
+
+        .brain-region:hover + .region-label,
+        .region-label:hover {
+            transform: scale(1.1);
+            background: rgba(100, 181, 246, 0.2);
+            border-color: rgba(100, 181, 246, 0.6);
+        }
+
+        /* Conexões Neurais */
+        .neural-network {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .synapse {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #64b5f6 0%, transparent 70%);
+            border-radius: 50%;
+            animation: synapse-pulse 3s ease-in-out infinite alternate;
+        }
+
+        .neural-connection {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(100, 181, 246, 0.6), transparent);
+            animation: neural-flow 4s ease-in-out infinite;
+        }
+
+        .connection-1 {
+            top: 25%; left: 20%; width: 30%; transform: rotate(15deg);
+            animation-delay: 0s;
+        }
+
+        .connection-2 {
+            top: 45%; left: 35%; width: 35%; transform: rotate(-25deg);
+            animation-delay: -1s;
+        }
+
+        .connection-3 {
+            top: 65%; left: 15%; width: 40%; transform: rotate(35deg);
+            animation-delay: -2s;
+        }
+
+        .connection-4 {
+            top: 30%; right: 20%; width: 25%; transform: rotate(-45deg);
+            animation-delay: -1.5s;
+        }
+
+        @keyframes synapse-pulse {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.5); }
+        }
+
+        @keyframes neural-flow {
+            0% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.2; }
+        }
+
+        /* Modal - Melhorado e ampliado */
+        .memory-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        .memory-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, rgba(16, 25, 40, 0.9), rgba(30, 60, 114, 0.8));
+            padding: 3rem;
+            border-radius: 25px;
+            max-width: 90%;
+            max-height: 90%;
+            width: 900px;
+            overflow-y: auto;
+            box-shadow: 
+                0 25px 80px rgba(0,0,0,0.7),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            border: 1px solid rgba(100, 181, 246, 0.3);
+            position: relative;
+            transform: scale(0.8) translateY(50px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .memory-modal.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', monospace;
+            z-index: 1001;
+        }
+
+        .close-btn:hover {
+            color: #64b5f6;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .memory-title {
+            color: #64b5f6;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(100, 181, 246, 0.5);
+            padding-right: 3rem;
+        }
+
+        .memory-content {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            font-size: 1.2rem;
+        }
+
+        .memory-item {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 15px;
+            border-left: 4px solid #64b5f6;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .memory-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .memory-date {
+            color: #90caf9;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .memory-item h3 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .memory-item p {
+            margin-bottom: 1rem;
+        }
+
+        .memory-item strong {
+            color: #64b5f6;
+        }
+
+        /* Instruções */
+        .instructions {
+            position: absolute;
+            bottom: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            text-align: center;
+            animation: instructions-glow 4s ease-in-out infinite;
+            font-family: 'Exo 2', sans-serif;
+            background: rgba(0,0,0,0.3);
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes instructions-glow {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        /* Curiosidades Neurológicas - Melhorado */
+        .neuro-facts {
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            background: rgba(0,0,0,0.7);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(100, 181, 246, 0.3);
+            backdrop-filter: blur(10px);
+            max-width: 300px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            animation: facts-pulse 8s infinite;
+            z-index: 20;
+        }
+
+        .neuro-facts h3 {
+            color: #64b5f6;
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', monospace;
+            text-align: center;
+        }
+
+        @keyframes facts-pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Responsivo - Ajustado para o novo tamanho */
+        @media (max-width: 1024px) {
+            .brain-container {
+                width: 80vw;
+                height: 55vw;
+                max-height: 500px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 2rem;
+            }
+            
+            .memory-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .brain-container {
+                width: 90vw;
+                height: 60vw;
+                max-height: 400px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            
+            .memory-title {
+                font-size: 1.5rem;
+                padding-right: 0;
+            }
+            
+            .memory-content {
+                font-size: 1rem;
+            }
+
+            .region-label {
+                font-size: 0.6rem;
+                padding: 0.3rem 0.6rem;
+            }
+            
+            .neuro-facts {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin: 2rem auto;
+                max-width: 90%;
+            }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 181, 246, 0.5);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 181, 246, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <!-- Fundo Cósmico -->
+    <div class="cosmic-background">
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+        <div class="nebula nebula-3"></div>
+        <div class="stars"></div>
+        <div class="planet planet-1"></div>
+        <div class="planet planet-2"></div>
+        <div class="moon moon-1"></div>
+        <div class="moon moon-2"></div>
+        <div class="comet comet-1"></div>
+        <div class="comet comet-2"></div>
+        <div class="comet comet-3"></div>
+    </div>
+    
+    <div class="container">
+        <h1 class="title">NEUROMEMÓRIAS</h1>
+        <p class="subtitle">Explore a fascinante conexão entre seu cérebro e as memórias que moldam quem você é</p>
+        
+        <!-- Curiosidades Neurológicas -->
+        <div class="neuro-facts">
+            <h3><i class="fas fa-brain"></i> FACTOIDES NEURAIS</h3>
+            <p>Seu cérebro gera cerca de 25 watts de energia - suficiente para acender uma lâmpada!</p>
+            <p>Existem aproximadamente 86 bilhões de neurônios no cérebro humano.</p>
+            <p>O cérebro processa informações a uma velocidade de até 120 metros por segundo.</p>
+        </div>
+        
+        <div class="brain-container">
+            <svg class="brain-svg" viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg">
+                <!-- Definição dos Gradientes -->
+                <defs>
+                    <linearGradient id="gradient-frontal" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#42a5f5;stop-opacity:0.9" />
+                        <stop offset="100%" style="stop-color:#1976d2;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="gradient-parietal" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#29b6f6;stop-opacity:0.9" />
+                        <stop offset="100%" style="stop-color:#0277bd;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="gradient-temporal" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#26c6da;stop-opacity:0.9" />
+                        <stop offset="100%" style="stop-color:#00838f;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="gradient-occipital" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#26a69a;stop-opacity:0.9" />
+                        <stop offset="100%" style="stop-color:#00695c;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="gradient-cerebellum" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#66bb6a;stop-opacity:0.9" />
+                        <stop offset="100%" style="stop-color:#2e7d32;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="gradient-brainstem" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#9ccc65;stop-opacity:0.9" />
+                        <stop offset="100%" style="stop-color:#558b2f;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="gradient-memory" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ab47bc;stop-opacity:0.9" />
+                        <stop offset="100%" style="stop-color:#6a1b9a;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- Lobo Frontal -->
+                <path class="brain-region region-frontal" d="M120 80 Q80 60 60 100 Q50 140 80 170 Q120 190 170 175 Q220 160 250 130 Q280 100 250 80 Q220 60 190 70 Q160 75 140 78 Z" data-region="frontal"/>
+                
+                <!-- Lobo Parietal -->
+                <path class="brain-region region-parietal" d="M250 80 Q290 70 330 90 Q370 110 390 150 Q410 190 380 220 Q350 240 310 230 Q280 220 260 200 Q240 180 235 160 Q230 140 240 120 Z" data-region="parietal"/>
+                
+                <!-- Lobo Temporal -->
+                <path class="brain-region region-temporal" d="M170 175 Q130 185 110 220 Q90 255 120 290 Q150 315 190 305 Q230 295 260 270 Q290 245 280 210 Q270 175 240 165 Q210 160 190 165 Z" data-region="temporal"/>
+                
+                <!-- Lobo Occipital -->
+                <path class="brain-region region-occipital" d="M390 150 Q430 140 470 165 Q500 190 490 230 Q480 270 450 295 Q420 320 390 310 Q360 300 350 270 Q340 240 350 210 Q360 180 375 165 Z" data-region="occipital"/>
+                
+                <!-- Cerebelo -->
+                <path class="brain-region region-cerebellum" d="M230 305 Q270 320 310 335 Q350 350 380 325 Q410 300 400 270 Q390 240 360 250 Q330 260 300 275 Q270 290 250 305 Z" data-region="cerebellum"/>
+                
+                <!-- Tronco Cerebral -->
+                <path class="brain-region region-brainstem" d="M310 335 Q325 360 340 390 Q355 420 335 440 Q315 460 295 450 Q275 440 270 420 Q265 400 275 380 Q285 360 295 345 Z" data-region="brainstem"/>
+                
+                <!-- Centro de Memória (Hipocampo) -->
+                <path class="brain-region region-memory" d="M260 200 Q290 185 320 200 Q350 215 340 245 Q330 275 300 265 Q270 255 250 235 Q230 215 240 195 Q250 175 260 190 Z" data-region="memory"/>
+            </svg>
+            
+            <!-- Labels das Regiões -->
+            <div class="region-label label-frontal">LOBO FRONTAL</div>
+            <div class="region-label label-parietal">LOBO PARIETAL</div>
+            <div class="region-label label-temporal">LOBO TEMPORAL</div>
+            <div class="region-label label-occipital">LOBO OCCIPITAL</div>
+            <div class="region-label label-cerebellum">CEREBELO</div>
+            <div class="region-label label-brainstem">TRONCO CEREBRAL</div>
+            <div class="region-label label-memory">HIPOCAMPO</div>
+            
+            <!-- Rede Neural -->
+            <div class="neural-network">
+                <div class="synapse" style="top: 20%; left: 25%;"></div>
+                <div class="synapse" style="top: 40%; left: 45%;"></div>
+                <div class="synapse" style="top: 60%; left: 30%;"></div>
+                <div class="synapse" style="top: 35%; right: 25%;"></div>
+                <div class="synapse" style="bottom: 40%; right: 30%;"></div>
+                <div class="synapse" style="bottom: 20%; left: 40%;"></div>
+                
+                <div class="neural-connection connection-1"></div>
+                <div class="neural-connection connection-2"></div>
+                <div class="neural-connection connection-3"></div>
+                <div class="neural-connection connection-4"></div>
+            </div>
+        </div>
+        
+        <p class="instructions">Clique em qualquer região do cérebro para explorar suas funções e memórias associadas</p>
+    </div>
+
+    <!-- Modais para cada região -->
+    <div class="memory-modal" id="modal-frontal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 class="memory-title">LOBO FRONTAL - O CENTRO EXECUTIVO</h2>
+            <div class="memory-content">
+                <div class="memory-item">
+                    <div class="memory-date">Função Principal</div>
+                    <h3>Pensamento Crítico e Tomada de Decisões</h3>
+                    <p>O lobo frontal é como o CEO do seu cérebro. Ele controla funções executivas como planejamento, resolução de problemas, julgamento e controle de impulsos. É a região que nos diferencia de outros animais e nos permite pensar no futuro.</p>
+                    <p>Esta região é responsável pela personalidade, comportamento social e habilidades cognitivas complexas. Danos ao lobo frontal podem resultar em mudanças drásticas na personalidade e na capacidade de tomar decisões.</p>
+                    <p><strong>Curiosidade:</strong> Foi a última região do cérebro a evoluir e a última a amadurecer completamente (por volta dos 25 anos).</p>
+                </div>
+                <div class="memory-item">
+                    <div class="memory-date">Memória Associada</div>
+                    <h3>A Decisão que Mudou Tudo</h3>
+                    <p>Lembro-me vividamente do momento em que decidi mudar de carreira. Meu lobo frontal estava trabalhando a todo vapor, pesando prós e contras, projetando consequências futuras. Foi uma decisão que exigiu coragem e visão.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="memory-modal" id="modal-parietal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 class="memory-title">LOBO PARIETAL - O PROCESSADOR SENSORIAL</h2>
+            <div class="memory-content">
+                <div class="memory-item">
+                    <div class="memory-date">Função Principal</div>
+                    <h3>Integração Sensorial e Percepção Espacial</h3>
+                    <p>O lobo parietal integra informações sensoriais de diferentes partes do corpo e é crucial para a percepção espacial e a navegação. Ele processa o sentido do tato, pressão, temperatura e dor.</p>
+                    <p>Esta região também está envolvida na leitura e na matemática, além de desempenhar um papel importante na consciência corporal e na coordenação de movimentos complexos.</p>
+                    <p><strong>Curiosidade:</strong> O "homúnculo sensorial" - um mapa distorcido do corpo no cérebro - mostra que áreas como os lábios e as mãos ocupam espaço desproporcional no lobo parietal devido à sua alta sensibilidade.</p>
+                </div>
+                <div class="memory-item">
+                    <div class="memory-date">Memória Associada</div>
+                    <h3>O Primeiro Toque</h3>
+                    <p>Recordo-me da primeira vez que toquei um instrumento musical. Meu lobo parietal estava processando a textura das teclas, a pressão dos dedos e a posição das mãos no espaço, criando uma memória sensorial rica que permanece até hoje.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="memory-modal" id="modal-temporal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 class="memory-title">LOBO TEMPORAL - O ARQUIVO DAS EMOÇÕES</h2>
+            <div class="memory-content">
+                <div class="memory-item">
+                    <div class="memory-date">Função Principal</div>
+                    <h3>Processamento Auditivo e Memória</h3>
+                    <p>Esta região é crucial para processar sons, compreender linguagem e formar memórias de longo prazo. O hipocampo, localizado aqui, é essencial para a consolidação de novas memórias.</p>
+                    <p>O lobo temporal também está envolvido no reconhecimento de rostos e objetos, e na interpretação de emoções em outras pessoas. Ele conecta informações sensoriais com memórias emocionais.</p>
+                    <p><strong>Curiosidade:</strong> Pacientes com danos no lobo temporal podem desenvolver uma condição rara chamada "síndrome de Savant", onde adquirem habilidades extraordinárias em áreas específicas.</p>
+                </div>
+                <div class="memory-item">
+                    <div class="memory-date">Memória Associada</div>
+                    <h3>A Música que Me Transporta</h3>
+                    <p>Certas músicas têm o poder de me transportar instantaneamente para momentos específicos do passado. Meu lobo temporal armazena não apenas a memória dos eventos, mas também as emoções associadas a eles.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="memory-modal" id="modal-occipital">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 class="memory-title">LOBO OCCIPITAL - O CENTRO VISUAL</h2>
+            <div class="memory-content">
+                <div class="memory-item">
+                    <div class="memory-date">Função Principal</div>
+                    <h3>Processamento Visual</h3>
+                    <p>O lobo occipital é dedicado quase exclusivamente ao processamento de informações visuais. Ele interpreta a cor, a forma, o movimento e a profundidade do que vemos.</p>
+                    <p>Esta região transforma sinais elétricos da retina em imagens coerentes que podemos entender. Danos ao lobo occipital podem causar vários tipos de cegueira, mesmo quando os olhos estão perfeitamente saudáveis.</p>
+                    <p><strong>Curiosidade:</strong> Pessoas com "visão cega" (blindsight) podem responder a estímulos visuais mesmo quando afirmam não ver nada, graças a vias alternativas de processamento visual no cérebro.</p>
+                </div>
+                <div class="memory-item">
+                    <div class="memory-date">Memória Associada</div>
+                    <h3>O Pôr do Sol Inesquecível</h3>
+                    <p>Lembro-me vividamente do pôr do sol mais bonito que já vi. Meu lobo occipital processou as cores vibrantes, as formas das nuvens e a luz dourada, criando uma imagem mental que ainda consigo visualizar com detalhes impressionantes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="memory-modal" id="modal-cerebellum">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 class="memory-title">CEREBELO - O COORDENADOR MOTOR</h2>
+            <div class="memory-content">
+                <div class="memory-item">
+                    <div class="memory-date">Função Principal</div>
+                    <h3>Coordenação Motora e Equilíbrio</h3>
+                    <p>O cerebelo é essencial para a coordenação de movimentos voluntários, postura, equilíbrio e aprendizagem motora. Embora represente apenas 10% do volume cerebral, contém mais da metade de todos os neurônios do cérebro.</p>
+                    <p>Ele ajusta continuamente os movimentos para garantir precisão e suavidade. Também está envolvido em algumas funções cognitivas, como a atenção e o processamento da linguagem.</p>
+                    <p><strong>Curiosidade:</strong> O cerebelo é tão eficiente em sua organização que seus neurônios estão dispostos em um padrão altamente regular, quase como um circuito integrado.</p>
+                </div>
+                <div class="memory-item">
+                    <div class="memory-date">Memória Associada</div>
+                    <h3>Aprendendo a Andar de Bicicleta</h3>
+                    <p>Recordo-me da sensação de equilíbrio e coordenação quando finalmente aprendi a andar de bicicleta. Meu cerebelo estava trabalhando intensamente para coordenar todos os músculos necessários, criando uma memória motora que permanece até hoje.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="memory-modal" id="modal-brainstem">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 class="memory-title">TRONCO CEREBRAL - O REGULADOR VITAL</h2>
+            <div class="memory-content">
+                <div class="memory-item">
+                    <div class="memory-date">Função Principal</div>
+                    <h3>Funções Vitais Autônomas</h3>
+                    <p>O tronco cerebral controla funções vitais automáticas como respiração, frequência cardíaca, pressão arterial e digestão. Ele também regula o ciclo sono-vigília e serve como uma ponte entre o cérebro e a medula espinhal.</p>
+                    <p>Esta região é uma das mais antigas em termos evolutivos e é essencial para a sobrevivência. Danos ao tronco cerebral podem ser fatais devido à interrupção das funções vitais.</p>
+                    <p><strong>Curiosidade:</strong> O tronco cerebral é tão crucial que lesões mínimas nesta área podem causar mudanças dramáticas na consciência, incluindo coma.</p>
+                </div>
+                <div class="memory-item">
+                    <div class="memory-date">Memória Associada</div>
+                    <h3>O Momento de Meditação Profunda</h3>
+                    <p>Lembro-me de uma experiência de meditação profunda onde consegui conscientemente desacelerar minha respiração e batimentos cardíacos. Meu tronco cerebral, normalmente operando automaticamente, respondeu aos comandos conscientes de uma forma que me fez sentir profundamente conectado com meu corpo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="memory-modal" id="modal-memory">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 class="memory-title">HIPOCAMPO - O GUARDIÃO DAS MEMÓRIAS</h2>
+            <div class="memory-content">
+                <div class="memory-item">
+                    <div class="memory-date">Função Principal</div>
+                    <h3>Formação e Recuperação de Memórias</h3>
+                    <p>O hipocampo é essencial para a formação de novas memórias e para a navegação espacial. Ele funciona como um indexador, ajudando a localizar e recuperar memórias armazenadas em diferentes partes do cérebro.</p>
+                    <p>Esta região é especialmente importante para memórias episódicas (memórias de eventos pessoais) e memórias espaciais. Danos ao hipocampo podem resultar na incapacidade de formar novas memórias.</p>
+                    <p><strong>Curiosidade:</strong> Taxistas de Londres têm hipocampos significativamente maiores que a média, devido à necessidade de memorizar complexas rotas da cidade.</p>
+                </div>
+                <div class="memory-item">
+                    <div class="memory-date">Memória Associada</div>
+                    <h3>O Ano em Resumo</h3>
+                    <p>2024 foi um ano de transformação. Cada experiência, cada decisão, cada emoção contribuiu para a pessoa que me tornei. Estas memórias, indexadas pelo meu hipocampo, são os pilares da minha identidade.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Selecionar elementos
+            const brainRegions = document.querySelectorAll('.brain-region');
+            const modals = document.querySelectorAll('.memory-modal');
+            const closeButtons = document.querySelectorAll('.close-btn');
+            
+            // Adicionar evento de clique para cada região
+            brainRegions.forEach(region => {
+                region.addEventListener('click', function() {
+                    const regionType = this.getAttribute('data-region');
+                    const modal = document.getElementById(`modal-${regionType}`);
+                    
+                    // Fechar todos os modais primeiro
+                    modals.forEach(m => m.classList.remove('active'));
+                    
+                    // Abrir o modal correspondente
+                    modal.classList.add('active');
+                    
+                    // Efeito sonoro
+                    playClickSound();
+                });
+            });
+            
+            // Adicionar eventos para fechar modais
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('.memory-modal').classList.remove('active');
+                });
+            });
+            
+            // Fechar modal ao clicar fora do conteúdo
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Fechar modal com a tecla ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    modals.forEach(modal => modal.classList.remove('active'));
+                }
+            });
+            
+            // Adicionar partículas flutuantes
+            createParticles();
+            
+            // Rotacionar curiosidades neurológicas
+            const neuroFacts = document.querySelector('.neuro-facts');
+            const facts = [
+                "Seu cérebro é 75% água e consome 20% do oxigênio do seu corpo.",
+                "O cérebro humano contém aproximadamente 100 trilhões de conexões neurais.",
+                "Memórias emocionais são mais fortes porque a amígdala intensifica sua codificação.",
+                "Neurogênese - a criação de novos neurônios - ocorre ao longo da vida toda.",
+                "O cérebro pode gerar até 50.000 pensamentos por dia.",
+                "O cérebro não sente dor diretamente - cirurgias cerebrais podem ser feitas com o paciente acordado.",
+                "O cérebro de um recém-nascido cresce cerca de 1% a cada dia nos primeiros três meses.",
+                "A informação viaja através dos neurônios a velocidades de até 430 km/h."
+            ];
+            
+            let factIndex = 0;
+            const factParagraphs = neuroFacts.querySelectorAll('p');
+            
+            setInterval(() => {
+                factParagraphs.forEach(p => p.style.opacity = 0);
+                setTimeout(() => {
+                    factIndex = (factIndex + 1) % facts.length;
+                    factParagraphs[0].textContent = facts[factIndex];
+                    factParagraphs[1].textContent = facts[(factIndex + 1) % facts.length];
+                    factParagraphs[2].textContent = facts[(factIndex + 2) % facts.length];
+                    factParagraphs.forEach(p => p.style.opacity = 1);
+                }, 500);
+            }, 5000);
+            
+            // Funções auxiliares
+            function createParticles() {
+                const cosmicBackground = document.querySelector('.cosmic-background');
+                for (let i = 0; i < 20; i++) {
+                    const particle = document.createElement('div');
+                    particle.style.position = 'absolute';
+                    particle.style.width = `${Math.random() * 3 + 1}px`;
+                    particle.style.height = particle.style.width;
+                    particle.style.background = '#64b5f6';
+                    particle.style.borderRadius = '50%';
+                    particle.style.boxShadow = '0 0 5px #64b5f6';
+                    particle.style.top = `${Math.random() * 100}%`;
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.animation = `particleFloat ${Math.random() * 10 + 5}s infinite linear`;
+                    
+                    cosmicBackground.appendChild(particle);
+                }
+                
+                // Adicionar keyframes para a animação das partículas
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes particleFloat {
+                        0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+                        10% { opacity: 1; }
+                        90% { opacity: 1; }
+                        100% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px) rotate(360deg); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            function playClickSound() {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 800;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.2);
+                } catch (e) {
+                    // Fallback silencioso se o Web Audio API não estiver disponível
+                }
+            }
+        });
+    </script>
+</body>
+</html>
